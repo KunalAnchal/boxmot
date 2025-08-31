@@ -40,15 +40,18 @@ class StrongSort(object):
         per_class: bool = False,
         min_conf: float = 0.1,
         max_cos_dist=0.2,
-        max_iou_dist=0.7,
-        max_age=30,
-        n_init=3,
-        nn_budget=100,
+        max_iou_dist=0.3,
+        max_age=30000,
+        n_init=10,
+        nn_budget=1000,
         mc_lambda=0.98,
         ema_alpha=0.9,
     ):
+        print("StrongSort " + str(max_age) + " " + str(n_init) + " " + str(max_iou_dist) + " " + str(nn_budget) + " " + str(max_cos_dist))
 
+        self.frame_count = 0
         self.per_class = per_class
+        self.nr_classes = 1 if not per_class else 80  # Adjust accordingly
         self.min_conf = min_conf
         self.model = ReidAutoBackend(
             weights=reid_weights, device=device, half=half
